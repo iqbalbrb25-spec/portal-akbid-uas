@@ -4,8 +4,10 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <section class="bg-gradient-to-br from-teal-700 via-[#0D9488] to-emerald-600 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <section class="relative overflow-hidden bg-teal-900 text-white">
+        <img src="{{ asset('images/penyuluhan.jpg') }}" alt="Kegiatan Akademi Kebidanan" class="absolute inset-0 w-full h-full object-cover opacity-25">
+        <div class="absolute inset-0 bg-gradient-to-br from-teal-900/90 via-[#0D9488]/85 to-emerald-700/80"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6">
                     <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/15 text-teal-50 text-xs font-semibold tracking-wide uppercase">
@@ -56,11 +58,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-4 flex justify-center">
-                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-[#0D9488]">
-                    <svg class="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                    </svg>
-                </div>
+                <img src="{{ asset('images/direktur.jpg') }}" alt="Bd. Hj. Siti Aminah, S.ST., M.Kes" class="w-44 h-44 md:w-52 md:h-52 object-cover rounded-2xl shadow-sm">
             </div>
             <div class="md:col-span-8 space-y-4">
                 <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#0D9488]">Sambutan Direktur</span>
