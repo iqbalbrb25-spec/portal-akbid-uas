@@ -133,14 +133,18 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @forelse ($facilities as $facility)
+                @php
+                    $facilityFallback = match (true) {
+                        str_contains(strtolower($facility->name), 'laboratorium') => 'images/lab-kebidanan.jpg',
+                        str_contains(strtolower($facility->name), 'perpustakaan') => 'images/perpustakaan.jpg',
+                        str_contains(strtolower($facility->name), 'kelas') => 'images/ruang-kelas.jpg',
+                        str_contains(strtolower($facility->name), 'asrama') => 'images/asrama.jpg',
+                        default => 'images/lab-kebidanan.jpg',
+                    };
+                    $facilityImage = $facility->image_path ? Storage::url($facility->image_path) : asset($facilityFallback);
+                @endphp
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                    @if ($facility->image_path)
-                        <img src="{{ Storage::url($facility->image_path) }}" alt="{{ $facility->name }}" class="w-full h-40 object-cover">
-                    @else
-                        <div class="w-full h-40 bg-teal-50 flex items-center justify-center text-[#0D9488] font-semibold text-xs">
-                            {{ $facility->name }}
-                        </div>
-                    @endif
+                    <img src="{{ $facilityImage }}" alt="{{ $facility->name }}" class="h-48 w-full object-cover">
                     <div class="p-5">
                         <h3 class="font-bold text-[#0F172A]">{{ $facility->name }}</h3>
                         <p class="text-xs text-slate-600 mt-2 leading-relaxed">{{ Str::limit($facility->description, 100) }}</p>
@@ -164,14 +168,17 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @forelse ($communityServices as $service)
+                    @php
+                        $serviceFallback = match (strtolower($service->category)) {
+                            'penyuluhan' => 'images/penyuluhan.jpg',
+                            'posyandu' => 'images/posyandu.jpg',
+                            'bakti sosial' => 'images/bakti-sosial.jpg',
+                            default => 'images/penyuluhan.jpg',
+                        };
+                        $serviceImage = $service->image_path ? Storage::url($service->image_path) : asset($serviceFallback);
+                    @endphp
                     <article class="bg-[#F8FAFC] rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition">
-                        @if ($service->image_path)
-                            <img src="{{ Storage::url($service->image_path) }}" alt="{{ $service->title }}" class="w-full h-44 object-cover">
-                        @else
-                            <div class="w-full h-44 bg-gradient-to-br from-teal-100 to-emerald-50 flex items-center justify-center text-[#0D9488] font-bold text-sm px-4 text-center">
-                                {{ $service->category }}
-                            </div>
-                        @endif
+                        <img src="{{ $serviceImage }}" alt="{{ $service->title }}" class="h-48 w-full object-cover">
                         <div class="p-5 flex-1 flex flex-col">
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <span class="inline-flex px-2.5 py-1 rounded-full bg-teal-600 text-white text-xs font-semibold">{{ $service->category }}</span>

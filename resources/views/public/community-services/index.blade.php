@@ -49,14 +49,17 @@
         {{-- Grid Kartu Kegiatan --}}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse ($communityServices as $service)
+                @php
+                    $serviceFallback = match (strtolower($service->category)) {
+                        'penyuluhan' => 'images/penyuluhan.jpg',
+                        'posyandu' => 'images/posyandu.jpg',
+                        'bakti sosial' => 'images/bakti-sosial.jpg',
+                        default => 'images/penyuluhan.jpg',
+                    };
+                    $serviceImage = $service->image_path ? Storage::url($service->image_path) : asset($serviceFallback);
+                @endphp
                 <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition">
-                    @if ($service->image_path)
-                        <img src="{{ Storage::url($service->image_path) }}" alt="{{ $service->title }}" class="w-full h-48 object-cover">
-                    @else
-                        <div class="w-full h-48 bg-gradient-to-br from-teal-100 to-emerald-50 flex items-center justify-center text-[#0D9488] font-bold text-sm px-4 text-center">
-                            {{ $service->category }}
-                        </div>
-                    @endif
+                    <img src="{{ $serviceImage }}" alt="{{ $service->title }}" class="h-48 w-full object-cover">
                     <div class="p-5 flex-1 flex flex-col">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="inline-flex px-2.5 py-1 rounded-full bg-teal-600 text-white text-xs font-semibold">{{ $service->category }}</span>

@@ -9,13 +9,16 @@
         </a>
 
         <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            @if ($communityService->image_path)
-                <img src="{{ Storage::url($communityService->image_path) }}" alt="{{ $communityService->title }}" class="w-full h-64 sm:h-96 object-cover">
-            @else
-                <div class="w-full h-56 sm:h-72 bg-gradient-to-br from-teal-700 to-emerald-600 flex items-center justify-center text-white font-bold text-lg px-6 text-center">
-                    {{ $communityService->category }} — Akademi Kebidanan
-                </div>
-            @endif
+            @php
+                $serviceFallback = match (strtolower($communityService->category)) {
+                    'penyuluhan' => 'images/penyuluhan.jpg',
+                    'posyandu' => 'images/posyandu.jpg',
+                    'bakti sosial' => 'images/bakti-sosial.jpg',
+                    default => 'images/penyuluhan.jpg',
+                };
+                $serviceImage = $communityService->image_path ? Storage::url($communityService->image_path) : asset($serviceFallback);
+            @endphp
+            <img src="{{ $serviceImage }}" alt="{{ $communityService->title }}" class="w-full h-64 sm:h-96 object-cover">
 
             <div class="p-6 sm:p-10 space-y-6">
                 <div class="flex flex-wrap items-center gap-3">
